@@ -1,0 +1,130 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    background-image: url(../additional/images/bgimg.jpeg);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    color: white;
+}
+header{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+nav .heart{
+    margin: -2rem auto;
+    font-size: 7rem;
+    color: #ff6b6b;
+    text-align: center;
+    -webkit-text-stroke: 1px pink;
+    text-shadow: 0px 0px 25px pink;
+}
+nav h1{
+    color: #ff6b6b;
+    font-size: 2.2rem;
+    margin-top: 1rem;
+    position: relative;
+}
+nav h1::before, nav h1::after{
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 5rem;
+    height: 2px;
+    margin: auto -1.8rem;
+}
+nav h1::before{
+    left: -4rem;
+    background: linear-gradient(to right, transparent, #ff8e8e, #ff6b6b);
+}
+nav h1::after{
+    right: -4rem;
+    background: linear-gradient(to left, transparent, #ff8e8e, #ff6b6b);
+}
+main{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    margin-top: 2rem;
+}
+main .container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 2rem;
+}
+main .container h3{
+    color: #ff768d;
+    font-family: 'Dancing Script', cursive;
+    font-style: italic;
+    text-align: center;
+}
+.heart2 {
+    position: relative;
+    font-size: 290px;
+    font-weight: 100;
+    line-height: 1;
+    margin: -55px 0 -65px;
+    color: #ff2d50;
+    -webkit-text-stroke: 1px #ff1038;
+    z-index: -1;
+    text-shadow: 
+        0 0 50px #ff4362,
+        0 0 50px #ff4362;
+}
+.heart2 {
+    position: relative;
+    font-size: 15rem;
+    font-weight: 100;
+    line-height: 1;
+    margin: -2rem auto;
+    color: #ff4060;
+    -webkit-text-stroke: 1px #ff1038;
+    z-index: -1;
+    text-shadow: 
+        0 0 50px #ff4362,
+        0 0 50px #ff4362;
+}
+.heart2::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(320px, 82vw);
+    height: min(80px, 20vw);
+    border: 5px solid #ff1038;
+    border-radius: 50%;
+    transform: translate(-50%, -50%) rotate(-12deg);
+    box-shadow:
+        0 0 8px #ff4060,
+        0 0 20px #ff4060;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 30%, #000 70%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 30%, #000 70%, transparent);
+}
+main button{
+    margin: 5rem auto;
+    padding: 1rem 2rem;
+    font-size: 1.25rem;
+    color: #ff6b6b;
+    background-color: transparent;
+    border: 2px solid #ff6b6b;
+    border-radius: 10px;
+    cursor: pointer;
+}
+main button:hover{
+    background: linear-gradient(to right, #ff6b6b, #ff8e8e);
+    color: white;
+    box-shadow: 0 0 20px #ff516e; 
+}
+main button:active{
+    background: linear-gradient(to right, #ff8989, #ffa7a7);
+    box-shadow: 0 0 20px #ff6c85; 
+}

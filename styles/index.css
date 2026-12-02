@@ -1,0 +1,116 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    background-image: url(../additional/images/bgimg.jpeg);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    color: white;
+}
+header{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+nav .heart{
+    margin: -2rem auto;
+    font-size: 7rem;
+    color: #ff6b6b;
+    text-align: center;
+    -webkit-text-stroke: 1px pink;
+    text-shadow: 0px 0px 25px pink;
+}
+nav h1{
+    color: #ff6b6b;
+    font-size: 2.5rem;
+    margin-top: 1rem;
+    position: relative;
+}
+nav h1::before, nav h1::after{
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 5rem;
+    height: 2px;
+    margin: auto -2.5rem;
+}
+nav h1::before{
+    left: -4rem;
+    background: linear-gradient(to right, transparent, #ff8e8e, #ff6b6b);
+}
+nav h1::after{
+    right: -4rem;
+    background: linear-gradient(to left, transparent, #ff8e8e, #ff6b6b);
+}
+main{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+main .container{
+    margin: 7rem auto;
+}
+main h1{
+    font-size: 2.5rem;
+    color: #ff7777;
+}
+main h4{
+    font-size: 1.25rem;
+    margin-top: 1rem;
+}
+main h1 span{
+    color: #281919;
+    padding: 10px;
+    border-radius: 10px;
+    text-shadow: 0px 0px 25px rgb(255, 0, 43);
+    background: linear-gradient(to right, #ff6b6b, #ff8e8e);
+}
+main button{
+    margin: 5rem auto;
+    padding: 1rem 2rem;
+    font-size: 1.25rem;
+    color: #ff6b6b;
+    background-color: transparent;
+    border: 2px solid #ff6b6b;
+    border-radius: 10px;
+    cursor: pointer;
+}
+main button:hover{
+    background: linear-gradient(to right, #ff6b6b, #ff8e8e);
+    color: white;
+    box-shadow: 0 0 20px #ff516e; 
+}
+main button:active{
+    background: linear-gradient(to right, #ff8989, #ffa7a7);
+    box-shadow: 0 0 20px #ff6c85; 
+}
+@view-transition{
+    navigation: auto;
+}
+::view-transition-group(root){
+    animation-duration: 1s;
+    animation-timing-function: ease;
+}
+::view-transition-old(root) > * {
+    animation-name: slideOut;
+}
+::view-transition-new(root) > * {
+    animation-name: fadeIn;
+}
+@keyframes slideOut {
+    to {
+        translate: -100vw;
+    }
+}
+@keyframes fadeIn {
+    from {
+        translate: 100vw;
+    }
+}

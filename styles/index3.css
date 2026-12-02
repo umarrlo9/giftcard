@@ -1,0 +1,165 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    background-image: url(../additional/images/bgimg2.jpeg);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    color: white;
+}
+header{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+nav .heart{
+    margin: -2rem auto;
+    font-size: 7rem;
+    color: #ff6b6b;
+    text-align: center;
+    -webkit-text-stroke: 1px pink;
+    text-shadow: 0px 0px 25px pink;
+}
+nav h1{
+    color: #ff6b6b;
+    font-size: 2.2rem;
+    margin-top: 1rem;
+    position: relative;
+}
+nav h1::before, nav h1::after{
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 5rem;
+    height: 2px;
+    margin: auto -1.8rem;
+}
+nav h1::before{
+    left: -4rem;
+    background: linear-gradient(to right, transparent, #ff8e8e, #ff6b6b);
+}
+nav h1::after{
+    right: -4rem;
+    background: linear-gradient(to left, transparent, #ff8e8e, #ff6b6b);
+}
+header .h1{
+    font-size: 2.5rem;
+    margin-top: 1rem;
+    text-align: center;
+    color: #ff4fb8;
+    font-size: 1.9rem;
+    font-family: Arial, Helvetica, sans-serif;
+    -webkit-text-stroke: 1px pink;
+    text-shadow: 0px 0px 25px pink;
+}
+.carousel{
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: min(100%, 1000px);
+    margin: 2rem auto;
+}
+.container{
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-direction: row;
+    gap: 1rem;
+    padding: 1rem max(5vw, calc((100% - 340px) / 2));
+    flex: 1 1 0;
+    min-width: 0;
+    width: min(100%, 900px);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    backdrop-filter: blur(25px);
+    border: 1px solid rgb(255, 37, 146);
+    border-radius: 25px;
+    scrollbar-color: #ff6b9d transparent;
+}
+.heart2{
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: 0 0 min(78vw, 320px);
+    height: 280px;
+    scroll-snap-align: center;
+}
+.heart-symbol{
+    position: absolute;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    color: #ff4060;
+    font-size: 17rem;
+    line-height: 1;
+    -webkit-text-stroke: 1px #ff1038;
+    text-shadow: 0 0 30px #ff4362, 0 0 50px #ff4362;
+    pointer-events: none;
+}
+.heart2 p{
+    position: relative;
+    z-index: 1;
+    width: 62%;
+    color: white;
+    font: 600 1rem/1.35 Arial, Helvetica, sans-serif;
+    text-align: center;
+    text-shadow: 0 1px 5px #8a1232;
+}
+.carousel-button{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 0 0 2.75rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    color: white;
+    background: rgba(255, 64, 96, 0.75);
+    border: 1px solid #ff8eaa;
+    border-radius: 999px;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+}
+.carousel-button:hover:not(:disabled){
+    background: #ff4060;
+    box-shadow: 0 0 18px #ff6b9d;
+}
+.carousel-button:focus-visible{
+    outline: 3px solid white;
+    outline-offset: 3px;
+}
+.carousel-button:disabled{
+    cursor: default;
+    opacity: 0.7;
+}
+main{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+main button{
+    margin: 1rem auto;
+    padding: 1rem 2rem;
+    font-size: 1.25rem;
+    color: #ff0062;
+    background-color: transparent;
+    border: 2px solid #ff6b6b;
+    border-radius: 10px;
+    cursor: pointer;
+}
+main button:hover{
+    background: linear-gradient(to right, #ff6b6b, #ff8e8e);
+    color: white;
+    box-shadow: 0 0 20px #ff516e; 
+}
+main button:active{
+    background: linear-gradient(to right, #ff8989, #ffa7a7);
+    box-shadow: 0 0 20px #ff6c85; 
+}
