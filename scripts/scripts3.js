@@ -102,6 +102,7 @@ function showQuestion() {
 
 continueButton.addEventListener('click', () => {
     if (currentQuestion >= questions.length) {
+        window.location.href = 'index4.html';
         return;
     }
 
