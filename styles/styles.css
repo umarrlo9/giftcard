@@ -9,6 +9,8 @@ body{
     background-size: cover;
     background-position: center;
     min-height: 100vh;
+    min-height: 100svh;
+    padding: 24px 16px;
 
     display: flex;
     justify-content: center;
@@ -31,9 +33,10 @@ body.slide-in{
     }
 }
 .container{
+    width: min(100%, 440px);
+    height: 18rem;
     backdrop-filter: blur(10px);
-    height: 20rem;
-    padding: 25px;
+    padding: 20px 25px;
     border-radius: 25px;
     box-shadow: 0 10px 10px 10px  #36154a;
 
@@ -46,13 +49,18 @@ body.slide-in{
     font-size: 3rem;
     color: #fff;
     text-align: center;
-    margin-bottom: 20px;
+    margin-bottom: 6px;
 }
 .container h5{
     font-size: 1.2rem;
     color: #cb64ffa9;
     text-align: center;
-    margin-bottom: 20px;
+    margin-bottom: 6px;
+    line-height: 1.25;
+}
+.container .hint{
+    margin-bottom: 0;
+    font-size: 1rem;
 }
 .container input{
     width: 100%;
@@ -61,14 +69,32 @@ body.slide-in{
     border: none;
     font-size: 1.2rem;
     outline: none;
-    margin-bottom: 20px;
+    margin-bottom: 6px;
     text-align: center;
 }
 #message{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 2.25rem;
+    margin-top: 2px;
     color: #fff;
-    font-size: 1.2rem;
+    font-size: 1rem;
+    line-height: 1.4;
     text-align: center;
-    padding: 10px;
+    padding: 6px 10px;
+}
+@media (max-width: 400px){
+    .container{
+        padding: 20px;
+    }
+    .container h1{
+        font-size: 2.5rem;
+    }
+    .container h5{
+        font-size: 1rem;
+    }
 }
 .container button{
     width: 100%;

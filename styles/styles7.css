@@ -1,0 +1,147 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 28px 16px;
+    overflow-x: hidden;
+    background-image: url('../images/bg.jpeg');
+    background-position: center;
+    background-size: cover;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+.heading{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+}
+.heading h1{
+    color: #fff;
+    font-size: clamp(1.7rem, 7vw, 2.5rem);
+}
+.heading h5{
+    color: #e3b4ff;
+    font-size: clamp(0.95rem, 4vw, 1.1rem);
+}
+.ticket{
+    position: relative;
+    width: min(100%, 440px);
+    aspect-ratio: 8 / 5;
+    overflow: hidden;
+    border: 2px solid rgb(255 255 255 / 70%);
+    border-radius: 20px;
+    box-shadow: 0 12px 32px rgb(22 5 38 / 40%);
+}
+.prize{
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: clamp(16px, 5vw, 28px);
+    background: linear-gradient(135deg, #fff3d6, #ffd1e8);
+    color: #5b3f8f;
+    font-size: clamp(1.25rem, 6vw, 2rem);
+    font-weight: bold;
+    text-align: center;
+}
+#cv{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    cursor: crosshair;
+    transition: opacity 700ms ease;
+}
+#cv.gone{
+    opacity: 0;
+    pointer-events: none;
+}
+#scratch-status{
+    min-height: 1.5em;
+    color: #f2dfff;
+    font-size: 0.95rem;
+    text-align: center;
+}
+#last-surprise[hidden]{
+    display: none;
+}
+#last-surprise{
+    position: relative;
+    z-index: 11;
+    min-height: 52px;
+    padding: 12px 24px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(to right, #ff4edc, #8108b9);
+    box-shadow: 0 6px 20px rgb(0 0 0 / 30%);
+    color: #fff;
+    font: inherit;
+    font-size: 1.05rem;
+    cursor: pointer;
+    touch-action: manipulation;
+    animation: button-in 350ms ease-out both;
+}
+#last-surprise:focus-visible{
+    outline: 3px solid #ffe6ff;
+    outline-offset: 4px;
+}
+#confetti{
+    position: fixed;
+    z-index: 10;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+.confetti-sticker{
+    position: absolute;
+    top: -12vh;
+    left: var(--left);
+    color: var(--color);
+    font-size: var(--size);
+    line-height: 1;
+    animation: confetti-fall var(--duration) var(--delay) linear forwards;
+}
+@keyframes confetti-fall{
+    to{
+        transform: translate3d(var(--drift), 120vh, 0) rotate(var(--spin));
+        opacity: 0.85;
+    }
+}
+@keyframes button-in{
+    from{
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@media (max-width: 360px){
+    body{
+        padding: 20px 14px;
+        gap: 14px;
+    }
+}
+@media (prefers-reduced-motion: reduce){
+    #cv{
+        transition: none;
+    }
+    #last-surprise,
+    .confetti-sticker{
+        animation: none;
+    }
+}

@@ -1,0 +1,209 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 24px 16px;
+    overflow-x: hidden;
+    background-image: url('../images/bg.jpeg');
+    background-position: center;
+    background-size: cover;
+    color: #fff;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+.celebration{
+    min-height: calc(100vh - 48px);
+    min-height: calc(100svh - 48px);
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: clamp(24px, 6vh, 48px);
+    text-align: center;
+}
+.heading{
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+}
+.heading h1{
+    color: #fff;
+    font-size: clamp(2rem, 8vw, 3.5rem);
+}
+.heading p{
+    color: #e3b4ff;
+    font-size: clamp(1rem, 4vw, 1.25rem);
+}
+.giftbox{
+    width: clamp(180px, 58vw, 320px);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    touch-action: manipulation;
+    animation: gift-float 2.8s ease-in-out infinite;
+}
+.giftbox:focus-visible{
+    outline: 3px solid #ffe6ff;
+    outline-offset: 10px;
+    border-radius: 20px;
+}
+.gift-illustration{
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    filter: drop-shadow(0 16px 18px rgb(12 4 25 / 38%));
+}
+.gift-lid{
+    transform-box: fill-box;
+    transform-origin: 50% 85%;
+    transition: transform 700ms cubic-bezier(.2, .8, .2, 1);
+}
+.giftbox:hover .gift-illustration{
+    filter: drop-shadow(0 20px 24px rgb(12 4 25 / 48%)) brightness(1.08);
+}
+.giftbox.is-open .gift-lid{
+    transform: translate(22px, -38px) rotate(18deg);
+}
+.placement[hidden]{
+    display: none;
+}
+.placement{
+    position: fixed;
+    z-index: 2;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: max(20px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
+    overflow-y: auto;
+    background: rgb(18 7 31 / 74%);
+}
+.finalLetter{
+    position: relative;
+    width: min(100%, 560px);
+    max-height: min(84vh, 760px);
+    max-height: min(84svh, 760px);
+    overflow-y: auto;
+    padding: clamp(32px, 8vw, 56px) clamp(22px, 7vw, 48px);
+    border: 1px solid rgb(255 255 255 / 75%);
+    border-radius: 24px;
+    background: linear-gradient(145deg, #fff8e8, #ffe2f2);
+    box-shadow: 0 18px 60px rgb(0 0 0 / 40%);
+    color: #542b70;
+    text-align: center;
+    animation: letter-open 800ms cubic-bezier(.2, .8, .2, 1) both;
+}
+.finalLetter h2{
+    margin-bottom: 20px;
+    color: #9c3e9f;
+    font-size: clamp(1.8rem, 7vw, 2.6rem);
+}
+.finalLetter p{
+    font-size: clamp(1rem, 4vw, 1.2rem);
+    line-height: 1.8;
+}
+.finalLetter .signoff{
+    margin-top: 24px;
+    font-weight: 700;
+}
+.close-letter{
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(156 62 159 / 12%);
+    color: #542b70;
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+.close-letter:focus-visible,
+.restart:focus-visible{
+    outline: 3px solid #9c3e9f;
+    outline-offset: 4px;
+}
+.restart{
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    margin-top: 28px;
+    padding: 10px 22px;
+    border-radius: 12px;
+    background: linear-gradient(to right, #ff4edc, #8108b9);
+    color: #fff;
+    font-size: 1rem;
+    text-decoration: none;
+    touch-action: manipulation;
+}
+#confetti{
+    position: fixed;
+    z-index: 3;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+.confetti-sticker{
+    position: absolute;
+    top: -12vh;
+    left: var(--left);
+    color: var(--color);
+    font-size: var(--size);
+    line-height: 1;
+    animation: confetti-fall var(--duration) var(--delay) linear forwards;
+}
+@keyframes gift-float{
+    0%, 100%{
+        transform: translateY(0);
+    }
+    50%{
+        transform: translateY(-12px);
+    }
+}
+@keyframes letter-open{
+    from{
+        opacity: 0;
+        transform: perspective(900px) rotateX(-18deg) translateY(24px) scale(.94);
+    }
+    to{
+        opacity: 1;
+        transform: perspective(900px) rotateX(0) translateY(0) scale(1);
+    }
+}
+@keyframes confetti-fall{
+    to{
+        transform: translate3d(var(--drift), 120vh, 0) rotate(var(--spin));
+        opacity: .85;
+    }
+}
+@media (max-width: 480px){
+    body{
+        padding: 20px 14px;
+    }
+    .celebration{
+        min-height: calc(100svh - 40px);
+        gap: 26px;
+    }
+    .finalLetter{
+        border-radius: 18px;
+    }
+}
+@media (prefers-reduced-motion: reduce){
+    .giftbox{
+        animation: none;
+    }
+    .gift-lid{
+        transition: none;
+    }
+    .finalLetter,
+    .confetti-sticker{
+        animation: none;
+    }
+}
