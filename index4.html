@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <link rel="stylesheet" href="styles/styles4.css">
+</head>
+<body>
+    <main class="story">
+        <section class="story-chapter" id="chapter1">
+            <h2>Chapter 1</h2>
+            <p>One evening, a glowing door appears in the middle of your room. It hums softly, as if it knows your name.</p>
+            <button type="button" data-next="chapter2">Open it right away</button>
+            <button type="button" data-next="chapter2-2">Knock first, politely</button>
+        </section>
+
+        <section class="story-chapter" id="chapter2" hidden>
+            <h2>Chapter 2</h2>
+            <p>You opened it right away! You step into a forest of floating lanterns. A little fox sits on a rock and stares at you.</p>
+            <button type="button" data-choice="follow the fox">Follow the fox</button>
+            <button type="button" data-choice="pet the fox">Pet the fox</button>
+        </section>
+
+        <section class="story-chapter" id="chapter2-2" hidden>
+            <h2>Chapter 2</h2>
+            <p>You knocked first, politely. A wise owl says, “Good manners! Very rare. Come in.” It leads you through a cave of glowing crystals.</p>
+            <button type="button" data-choice="take a blue crystal">Take a blue crystal</button>
+            <button type="button" data-choice="take a pink crystal">Take a pink crystal</button>
+        </section>
+
+        <section class="story-chapter" id="endChapter" hidden>
+            <h2>Chapter 3</h2>
+            <p id="ending-text"></p>
+            <button id="read-letter" type="button">Read the letter</button>
+            <div class="letter" id="letter" hidden>
+                <h3>THE LETTER</h3>
+                <section>
+                    <h4>Dear my friend, <br> Thank you for being such a wonderful friend. I wish you live a long and happy life. It's your birthday, and i alr got so tired coding this staff. In the end, i would say that u finally grew an inch taller!</h4>
+                    <h4>With sincere,</h4>
+                    <h4>Your friend</h4>
+                </section>
+                <button id="nextPage" type="button">Keep going!</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="scripts/scripts4.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    font-family: 'Poppins', sans-serif;
+    background-image: url('../images/bg.jpeg');
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+body.slide-out{
+    animation: slide-out 600ms ease-in forwards;
+}
+body.slide-in{
+    animation: slide-in 600ms ease-out both;
+}
+@keyframes slide-out{
+    to{
+        transform: translateX(-100vw);
+    }
+}
+@keyframes slide-in{
+    from{
+        transform: translateX(100vw);
+    }
+}
+.container{
+    backdrop-filter: blur(10px);
+    height: 20rem;
+    padding: 25px;
+    border-radius: 25px;
+    box-shadow: 0 10px 10px 10px  #36154a;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+}
+.container h1{
+    font-size: 3rem;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 20px;
+}
+.container h5{
+    font-size: 1.2rem;
+    color: #cb64ffa9;
+    text-align: center;
+    margin-bottom: 20px;
+}
+.container input{
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    font-size: 1.2rem;
+    outline: none;
+    margin-bottom: 20px;
+    text-align: center;
+}
+#message{
+    color: #fff;
+    font-size: 1.2rem;
+    text-align: center;
+    padding: 10px;
+}
+.container button{
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    font-size: 1.2rem;
+    outline: none;
+    background: linear-gradient(to right, #ff4edc, #8108b9);
+    color: #fff;
+    cursor: pointer;
+}
+.container button:hover{
+    background: linear-gradient(to right, #ff5ddf, #9411d0);
+}
+.container button:active{
+    background: linear-gradient(to right, #ff3eb8, #6e0a9c);
+}

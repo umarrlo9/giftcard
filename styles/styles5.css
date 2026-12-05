@@ -1,0 +1,212 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    background-image: url('../images/bg.jpeg');
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+    min-height: 100svh;
+}
+.starfield{
+    min-height: 100vh;
+    min-height: 100svh;
+    position: relative;
+    overflow: hidden;
+}
+.star{
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-size: 42px;
+    color: #ffffff;
+    text-shadow: 0 0 13px #fff;
+    transform-origin: center;
+    cursor: pointer;
+    touch-action: manipulation;
+    animation: star-anm 2s ease-in-out infinite;
+}
+.star:nth-child(1){
+    left: 12%;
+    top: 18%;
+}
+.star:nth-child(2){
+    left: 72%;
+    top: 12%;
+}
+.star:nth-child(3){
+    left: 28%;
+    top: 68%;
+}
+.star:nth-child(4){
+    left: 82%;
+    top: 75%;
+}
+.star:nth-child(5){
+    left: 55%;
+    top: 42%;
+}
+.star:nth-child(6){
+    left: 8%;
+    top: 82%;
+}
+.star:nth-child(7){
+    left: 42%;
+    top: 82%;
+}
+.star:nth-child(2){
+    animation-delay: -0.25s;
+}
+.star:nth-child(3){
+    animation-delay: -0.5s;
+}
+.star:nth-child(4){
+    animation-delay: -0.75s;
+}
+.star:nth-child(5){
+    animation-delay: -1s;
+}
+.star:nth-child(6){
+    animation-delay: -1.25s;
+}
+.star:nth-child(7){
+    animation-delay: -1.5s;
+}
+.star.is-read{
+    color: #ffe66d;
+    text-shadow: 0 0 10px #ffe66d, 0 0 24px #ffc928;
+}
+.star:focus-visible,
+.close-message:focus-visible{
+    outline: 3px solid #ffe66d;
+    outline-offset: 5px;
+}
+.message[hidden]{
+    display: none;
+}
+.message{
+    position: fixed;
+    z-index: 2;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgb(15 5 28 / 65%);
+}
+.message-card{
+    width: min(100%, 440px);
+    padding: 32px;
+    border: 1px solid rgb(255 255 255 / 55%);
+    border-radius: 20px;
+    background: rgb(54 21 74 / 94%);
+    box-shadow: 0 10px 40px rgb(0 0 0 / 35%);
+    color: #fff;
+    text-align: center;
+    animation: message-in 250ms ease-out both;
+}
+.message-card h2{
+    margin-bottom: 16px;
+    color: #ffe6ff;
+}
+.message-card p{
+    margin-bottom: 24px;
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+.close-message{
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 24px;
+    border: 0;
+    border-radius: 10px;
+    background: linear-gradient(to right, #ff4edc, #8108b9);
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+#next[hidden]{
+    display: none;
+}
+#next{
+    position: fixed;
+    z-index: 1;
+    left: 50%;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    min-width: 180px;
+    min-height: 56px;
+    padding: 12px 28px;
+    transform: translateX(-50%);
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(to right, #ff4edc, #8108b9);
+    box-shadow: 0 6px 20px rgb(0 0 0 / 30%);
+    color: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+@keyframes star-anm{
+    0%{
+        transform: scale(0.9);
+    }
+    50%{
+        transform: scale(1.12);
+    }
+    100%{
+        transform: scale(0.9);
+    }
+}
+@keyframes message-in{
+    from{
+        opacity: 0;
+        transform: scale(0.92);
+    }
+    to{
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+@media (prefers-reduced-motion: reduce){
+    .star,
+    .message-card{
+        animation: none;
+    }
+}
+@media (max-width: 600px){
+    .star:nth-child(1){
+        left: 8%;
+        top: 12%;
+    }
+    .star:nth-child(2){
+        left: 70%;
+        top: 10%;
+    }
+    .star:nth-child(3){
+        left: 12%;
+        top: 44%;
+    }
+    .star:nth-child(4){
+        left: 70%;
+        top: 47%;
+    }
+    .star:nth-child(5){
+        left: 42%;
+        top: 27%;
+    }
+    .star:nth-child(6){
+        left: 10%;
+        top: 70%;
+    }
+    .star:nth-child(7){
+        left: 70%;
+        top: 73%;
+    }
+}

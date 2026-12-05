@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Happy Birthday! </title>
+    <link rel="stylesheet" href="styles/styles3.css">
+</head>
+<body>
+    
+    <div class="container">
+        <div id="progress">
+            <span aria-label="Question 1 not answered">?</span>
+            <span aria-label="Question 2 not answered">?</span>
+            <span aria-label="Question 3 not answered">?</span>
+        </div>
+        <h5 id="question-count"></h5>
+        <h2 id="question-text"></h2>
+        <h5 id="completion-message" hidden>Every letter is unlocked. <br> The next surprise is waiting...</h5>
+        <p id="completion-twist" class="completion-twist" aria-live="polite" hidden>Not every clue was cracked, but the mystery still has a happy ending—your surprise awaits!</p>
+        <p id="completion-tease" class="completion-twist" aria-live="polite" hidden>Two or three clues got away from you—the mystery won this round! Your surprise is still waiting, detective.</p>
+        <div class="buttons" id="answer-area"></div>
+        <p id="question-hint" class="question-hint" hidden></p>
+        <p id="feedback" aria-live="polite"></p>
+        <button id="continue-button" type="button" hidden>Continue</button>
+    </div>
+
+    <script src="scripts/scripts3.js"></script>
+</body>
+</html>

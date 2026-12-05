@@ -1,0 +1,116 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    background-image: url('../images/bg.jpeg');
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.container{
+    background-color: #3f1752;
+    width: 400px;
+    padding: 30px;
+    margin: 20px;
+    border-radius: 25px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.buttons{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+.buttons button:hover{
+    background-color: #2d123a;
+}
+.buttons button{
+    height: 50px;
+    width: max(250px, 100%);
+    margin: 8px 0;
+    border: none;
+    outline: none;
+    background-color: #2f163b;
+    border-radius: 50px;
+    color: white;
+    font-size: 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+#progress{
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+#progress span{
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #2f163b;
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    font-weight: bold;
+}
+#progress span.correct{
+    background-color: #218838;
+}
+#progress span.incorrect{
+    background-color: #c62828;
+}
+.container h5,
+.container h2{
+    color: white;
+    text-align: center;
+    margin-bottom: 16px;
+}
+.container h2{
+    font-size: 1.7rem;
+}
+.buttons input{
+    width: max(250px, 100%);
+    padding: 12px;
+    border: 0;
+    border-radius: 5px;
+    font-size: 16px;
+    outline: none;
+}
+#feedback{
+    min-height: 24px;
+    margin: 8px 0;
+    color: white;
+    text-align: center;
+}
+.question-hint{
+    color: #e5c7f2;
+    font-size: 0.85rem;
+    text-align: center;
+}
+.completion-twist{
+    color: white;
+    text-align: center;
+    margin-bottom: 16px;
+}
+#continue-button{
+    padding: 10px 24px;
+    border: 0;
+    border-radius: 5px;
+    background: #ff4edc;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+#continue-button[hidden]{
+    display: none;
+}

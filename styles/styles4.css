@@ -1,0 +1,105 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    background-image: url('../images/bg.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    padding: 16px;
+    display: grid;
+    place-items: center;
+    font-family: Arial, sans-serif;
+}
+.story{
+    width: min(600px, 100%);
+}
+.story-chapter{
+    width: 100%;
+    padding: 32px;
+    border-radius: 24px;
+    background: rgb(63 23 82 / 92%);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 18px;
+    text-align: center;
+    box-shadow: 0 12px 32px rgb(20 5 28 / 45%);
+}
+.story-chapter[hidden]{
+    display: none;
+}
+.story-chapter.is-entering{
+    animation: chapter-enter 500ms ease-out both;
+}
+@keyframes chapter-enter{
+    from{
+        opacity: 0;
+        transform: translateY(24px) scale(0.98);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+.story-chapter h2{
+    font-size: 2rem;
+}
+.story-chapter p{
+    font-size: 1.15rem;
+    line-height: 1.6;
+}
+.letter{
+    width: 100%;
+    padding: 20px;
+    border-radius: 12px;
+    background: #3a0b50;
+    color: #ffffff;
+    text-align: center;
+}
+.letter[hidden]{
+    display: none;
+}
+.letter h3{
+    margin-bottom: 16px;
+}
+.letter h4{
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+.letter h4:nth-of-type(n + 2){
+    text-align: right;
+}
+.letter.is-entering{
+    animation: chapter-enter 500ms ease-out both;
+}
+.story-chapter button,
+.letter button{
+    width: min(100%, 320px);
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 8px;
+    background: linear-gradient(to right, #ff4edc, #8108b9);
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+}
+.story-chapter button:hover,
+.letter button:hover{
+    filter: brightness(1.12);
+}
+.story-chapter button:focus-visible,
+.letter button:focus-visible{
+    outline: 3px solid white;
+    outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce){
+    .story-chapter.is-entering{
+        animation: none;
+    }
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <link rel="stylesheet" href="./styles/styles6.css">
+</head>
+<body>
+
+    <main>
+        <header class="container">
+            <h1>Open When...</h1>
+            <h3>I can't be next to you, so I wrote you letters.<br>Open each one when the moment comes.</h3>
+        </header>
+
+        <div class="envelopes-alignment">
+            <button class="envelope" type="button" aria-haspopup="dialog" aria-controls="letter1" aria-expanded="false" data-letter="letter1">Open when you feel sad</button>
+            <button class="envelope" type="button" aria-haspopup="dialog" aria-controls="letter2" aria-expanded="false" data-letter="letter2">Open when you miss me</button>
+            <button class="envelope" type="button" aria-haspopup="dialog" aria-controls="letter3" aria-expanded="false" data-letter="letter3">Open when you can't sleep</button>
+            <button class="envelope" type="button" aria-haspopup="dialog" aria-controls="letter4" aria-expanded="false" data-letter="letter4">Open when you doubt yourself</button>
+        </div>
+        <button id="next" type="button" hidden>Continue</button>
+    </main>
+
+    <section class="letter-message" id="letter1" role="dialog" aria-modal="true" aria-labelledby="letter-title-1" hidden>
+        <div class="letter-card">
+            <h2 id="letter-title-1">Hey, I am here</h2>
+            <p>It's okay to have a bad day. You dont need to be strong all the time. Even if i am far away, I am thinking of you right now. Take a deep breath, drink some water, and remember: this feeling will pass.</p>
+            <button class="close-letter" type="button">Close</button>
+        </div>
+    </section>
+    <section class="letter-message" id="letter2" role="dialog" aria-modal="true" aria-labelledby="letter-title-2" hidden>
+        <div class="letter-card">
+            <h2 id="letter-title-2">I miss you too</h2>
+            <p>Distance is just a number. We look at the same sky ans the moon. Send me a message right now. I will always answer.</p>
+            <button class="close-letter" type="button">Close</button>
+        </div>
+    </section>
+    <section class="letter-message" id="letter3" role="dialog" aria-modal="true" aria-labelledby="letter-title-3" hidden>
+        <div class="letter-card">
+            <h2 id="letter-title-3">Good night, my Azazel</h2>
+            <p>Close your eyes. Everything you are worried about can wait untill tomorrow. I hope you dream about something wonderfull. Sleep well.</p>
+            <button class="close-letter" type="button">Close</button>
+        </div>
+    </section>
+    <section class="letter-message" id="letter4" role="dialog" aria-modal="true" aria-labelledby="letter-title-4" hidden>
+        <div class="letter-card">
+            <h2 id="letter-title-4">Listen to me</h2>
+            <p>You are a smart(i think so, hehe), and brave. I'm not saying this to be nice, I am saying it because it's true</p>
+            <button class="close-letter" type="button">Close</button>
+        </div>
+    </section>
+
+    <script src="./scripts/scripts6.js"></script>
+</body>
+</html>
